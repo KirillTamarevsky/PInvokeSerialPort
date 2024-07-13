@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.InteropServices;
 
 namespace Nefarius.Peripherals.SerialPort;
 
@@ -22,4 +23,14 @@ public class CommPortException : ApplicationException
     public CommPortException(Exception e) : base("Receive Thread Exception", e)
     {
     }
+
+    public CommPortException(string message, int error) : base(message)
+    {
+        Win32Error = error;
+    }
+
+    /// <summary>
+    ///     The Win32 error that caused the exception.
+    /// </summary>
+    public int Win32Error { get; } = Marshal.GetLastWin32Error();
 }
