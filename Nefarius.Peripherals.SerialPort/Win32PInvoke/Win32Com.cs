@@ -6,11 +6,6 @@ namespace Nefarius.Peripherals.SerialPort.Win32PInvoke;
 internal class Win32Com
 {
     //Constants for lpErrors:
-    internal const UInt32 CE_RXOVER = 0x0001;
-    internal const UInt32 CE_OVERRUN = 0x0002;
-    internal const UInt32 CE_RXPARITY = 0x0004;
-    internal const UInt32 CE_FRAME = 0x0008;
-    internal const UInt32 CE_BREAK = 0x0010;
     internal const UInt32 CE_TXFULL = 0x0100;
     internal const UInt32 CE_PTO = 0x0200;
     internal const UInt32 CE_IOE = 0x0400;

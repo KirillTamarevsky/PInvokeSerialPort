@@ -20,3 +20,4 @@ WriteFile
 ﻿CreateFile
 ESCAPE_COMM_FUNCTION
 EscapeCommFunction
+CLEAR_COMM_ERROR_FLAGS
