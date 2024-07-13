@@ -44,18 +44,12 @@ public partial class SerialPort : IDisposable
     }
 
     /// <inheritdoc />
-    /// <summary>
-    ///     Class constructor
-    /// </summary>
     public SerialPort(string portName, int baudRate) : this(portName)
     {
         BaudRate = baudRate;
     }
 
     /// <inheritdoc />
-    /// <summary>
-    ///     For IDisposable
-    /// </summary>
     public void Dispose()
     {
         Close();
