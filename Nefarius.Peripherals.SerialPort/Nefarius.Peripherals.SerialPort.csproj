@@ -31,8 +31,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="JetBrains.Annotations" Version="2022.1.0" />
-    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.2.63-beta">
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.123">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
