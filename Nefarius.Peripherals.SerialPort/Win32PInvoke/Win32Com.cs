@@ -5,17 +5,6 @@ namespace Nefarius.Peripherals.SerialPort.Win32PInvoke;
 
 internal class Win32Com
 {
-    // Constants for dwFunc:
-    internal const UInt32 SETXOFF = 1;
-    internal const UInt32 SETXON = 2;
-    internal const UInt32 SETRTS = 3;
-    internal const UInt32 CLRRTS = 4;
-    internal const UInt32 SETDTR = 5;
-    internal const UInt32 CLRDTR = 6;
-    internal const UInt32 RESETDEV = 7;
-    internal const UInt32 SETBREAK = 8;
-    internal const UInt32 CLRBREAK = 9;
-
     //Constants for lpErrors:
     internal const UInt32 CE_RXOVER = 0x0001;
     internal const UInt32 CE_OVERRUN = 0x0002;
@@ -41,12 +30,6 @@ internal class Win32Com
 
     [DllImport("kernel32.dll")]
     internal static extern Boolean TransmitCommChar(IntPtr hFile, Byte cChar);
-
-    /// <summary>
-    ///     Control port functions.
-    /// </summary>
-    [DllImport("kernel32.dll")]
-    internal static extern Boolean EscapeCommFunction(IntPtr hFile, UInt32 dwFunc);
 
     [DllImport("kernel32.dll")]
     internal static extern Boolean GetCommModemStatus(IntPtr hFile, out UInt32 lpModemStat);

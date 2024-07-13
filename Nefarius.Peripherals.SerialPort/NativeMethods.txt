@@ -18,3 +18,5 @@ WIN32_ERROR
 WaitCommEvent
 WriteFile
 ﻿CreateFile
+ESCAPE_COMM_FUNCTION
+EscapeCommFunction
