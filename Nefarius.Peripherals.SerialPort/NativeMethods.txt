@@ -5,7 +5,6 @@ FILE_ACCESS_RIGHTS
 GetCommModemStatus
 GetCommProperties
 GetHandleInformation
-GetHandleInformation
 GetOverlappedResult
 MODEM_STATUS_FLAGS
 ReadFile

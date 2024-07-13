@@ -1,5 +1,5 @@
 ﻿using System.Text;
-using Nefarius.Peripherals.SerialPort.Win32PInvoke;
+
 
 namespace Nefarius.Peripherals.SerialPort
 {

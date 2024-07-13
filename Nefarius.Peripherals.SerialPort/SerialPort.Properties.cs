@@ -1,8 +1,6 @@
 ﻿using Windows.Win32;
 using Windows.Win32.Devices.Communication;
 
-using Nefarius.Peripherals.SerialPort.Win32PInvoke;
-
 namespace Nefarius.Peripherals.SerialPort;
 
 public partial class SerialPort
