@@ -220,7 +220,7 @@ public partial class SerialPort
     /// <summary>
     ///     Port Name
     /// </summary>
-    public string PortName { get; set; }
+    public string PortName { get; }
 
     public Handshake Handshake
     {
