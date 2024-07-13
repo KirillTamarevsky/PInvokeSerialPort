@@ -1,4 +1,5 @@
 ﻿﻿CreateFile
+FILE_ACCESS_RIGHTS
 GetHandleInformation
 SetCommState
 SetCommTimeouts
