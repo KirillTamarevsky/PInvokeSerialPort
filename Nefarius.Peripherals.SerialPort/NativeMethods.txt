@@ -16,3 +16,4 @@ GetOverlappedResult
 ClearCommError
 GetCommProperties
 WIN32_ERROR
+GetHandleInformation
