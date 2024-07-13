@@ -20,14 +20,7 @@ internal class Win32Com
 
     [DllImport("kernel32.dll")]
     internal static extern Boolean GetHandleInformation(IntPtr hObject, out UInt32 lpdwFlags);
-
-    [DllImport("kernel32.dll")]
-    internal static extern Boolean CancelIo(IntPtr hFile);
-
-    [DllImport("kernel32.dll", SetLastError = true)]
-    internal static extern Boolean ReadFile(IntPtr hFile, [Out] Byte[] lpBuffer, UInt32 nNumberOfBytesToRead,
-        out UInt32 nNumberOfBytesRead, IntPtr lpOverlapped);
-
+    
     [DllImport("kernel32.dll")]
     internal static extern Boolean TransmitCommChar(IntPtr hFile, Byte cChar);
 
