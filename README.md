@@ -1,5 +1,8 @@
 # ﻿<img src="assets/NSS-128x128.png" align="left" />Nefarius.Peripherals.SerialPort
 
+![NuGet Version](https://img.shields.io/nuget/v/Nefarius.Peripherals.SerialPort)
+![NuGet Downloads](https://img.shields.io/nuget/dt/Nefarius.Peripherals.SerialPort)
+
 Like `System.IO.Ports.SerialPort` but actually works 😏
 
 ## About
