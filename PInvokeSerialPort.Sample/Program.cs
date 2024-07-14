@@ -20,5 +20,7 @@ internal class Program
         serialPort.Write("START\r\n");
 
         Console.ReadKey();
+
+        serialPort.Close();
     }
 }
