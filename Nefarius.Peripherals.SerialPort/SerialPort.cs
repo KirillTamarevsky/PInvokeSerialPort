@@ -465,7 +465,7 @@ public partial class SerialPort : IDisposable
     private unsafe void ReceiveThread()
     {
         byte[] buffer = new byte[1];
-        AutoResetEvent sg = new(false);
+        ManualResetEvent sg = new(false);
         NativeOverlapped ov = new() { EventHandle = sg.SafeWaitHandle.DangerousGetHandle() };
 
         try
