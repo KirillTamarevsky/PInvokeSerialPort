@@ -10,6 +10,7 @@ using Windows.Win32.Foundation;
 using Windows.Win32.Storage.FileSystem;
 
 using Microsoft.Win32.SafeHandles;
+using System.Threading.Tasks;
 
 namespace Nefarius.Peripherals.SerialPort;
 
@@ -35,6 +36,16 @@ public partial class SerialPort : IDisposable
     private int _stateDtr = 2;
     private int _stateRts = 2;
     private int _writeCount;
+
+    /// <summary>
+    /// fires when error occurs in Receive Thread
+    /// </summary>
+    public Action<Exception> RxErrorOccured { get; set; }
+
+    private void OnRxErrorOccured (Exception e)
+    {
+        RxErrorOccured?.Invoke(e);
+    }
 
     /// <summary>
     ///     Class constructor
@@ -485,20 +496,25 @@ public partial class SerialPort : IDisposable
 
                 if (!PInvoke.WaitCommEvent(_hPort, ref eventMask, &ov))
                 {
-                    if (Marshal.GetLastWin32Error() == (int)WIN32_ERROR.ERROR_IO_PENDING)
+                    var lastW32Error = Marshal.GetLastWin32Error();
+                    if (lastW32Error == (int)WIN32_ERROR.ERROR_IO_PENDING)
                     {
                         WaitHandle.WaitAny(new[] { sg, _cts.Token.WaitHandle });
                     }
                     else
                     {
-                        throw new CommPortException("IO Error [002]");
+                        Task.Run( () => OnRxErrorOccured ( new CommPortException($"IO Error [002] {(WIN32_ERROR)lastW32Error}")));
                     }
                 }
 
                 if ((eventMask & COMM_EVENT_MASK.EV_ERR) != 0)
                 {
                     CLEAR_COMM_ERROR_FLAGS errs;
-                    if (PInvoke.ClearCommError(_hPort, &errs, null))
+                    if (!PInvoke.ClearCommError(_hPort, &errs, null))
+                    {
+                        throw new CommPortException("IO Error [003]");
+                    }
+                    else
                     {
                         StringBuilder s = new("UART Error: ", 40);
                         if (((uint)errs & (uint)CLEAR_COMM_ERROR_FLAGS.CE_FRAME) != 0)
@@ -532,10 +548,9 @@ public partial class SerialPort : IDisposable
                         }
 
                         s.Length -= 1;
-                        throw new CommPortException(s.ToString());
+                        //throw new CommPortException(s.ToString());
+                        Task.Run(() => OnRxErrorOccured(new CommPortException($"{s}")));
                     }
-
-                    throw new CommPortException("IO Error [003]");
                 }
 
                 if ((eventMask & COMM_EVENT_MASK.EV_RXCHAR) != 0)
@@ -556,9 +571,9 @@ public partial class SerialPort : IDisposable
                             }
                         }
 
-                        if (gotBytes == 1)
+                        if (gotBytes >= 1)
                         {
-                            OnRxChar(buffer[0]);
+                            Task.Run(() => OnRxChar(buffer[0]));
                         }
                     } while (gotBytes > 0);
                 }
